@@ -194,12 +194,16 @@ static const char *llm_api_url(void)
 
 static const char *llm_api_host(void)
 {
-    return provider_is_openai() ? "api.openai.com" : "api.anthropic.com";
+    // We do not use OpenAI is this demo.
+    //return provider_is_openai() ? "api.openai.com" : "api.anthropic.com";
+    return provider_is_openai() ? "dashscope.aliyuncs.com" : "api.anthropic.com";
 }
 
 static const char *llm_api_path(void)
 {
-    return provider_is_openai() ? "/v1/chat/completions" : "/v1/messages";
+    // We do not use OpenAI in this demo.
+    //return provider_is_openai() ? "/v1/chat/completions" : "/v1/messages";
+    return provider_is_openai() ? "/compatible-mode/v1/chat/completions" : "/v1/messages";
 }
 
 /* ── Init ─────────────────────────────────────────────────────── */

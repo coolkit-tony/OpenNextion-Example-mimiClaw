@@ -1,0 +1,15 @@
+menu "Open Nextion Configuration"
+
+    config MODEL_ONX24
+        bool "Model ONX24"
+        default n
+        help
+            Open Nextion model ONX2432G028
+
+    config MODEL_ONX32
+        bool "Model ONX32"
+        default y
+        help
+            Open Nextion model ONX3248G035
+
+endmenu

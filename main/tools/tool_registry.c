@@ -5,6 +5,7 @@
 #include "tools/tool_files.h"
 #include "tools/tool_cron.h"
 #include "tools/tool_gpio.h"
+#include "tools/tool_led_strip.h"
 
 #include <string.h>
 #include "esp_log.h"
@@ -213,6 +214,52 @@ esp_err_t tool_registry_init(void)
         .execute = tool_gpio_read_all_execute,
     };
     register_tool(&ga);
+
+    /* Register LED strip tool */
+    tool_led_strip_init();
+
+    mimi_tool_t led_strip_tool = {
+        .name = "led_strip_control",
+        .description = "Control an addressable RGB LED strip. Use this when the user asks to turn the strip on or off, set a color, set brightness, or control part of the strip.",
+        .input_schema_json =
+            "{"
+                "\"type\":\"object\","
+                "\"properties\":{"
+                    "\"action\":{"
+                    "\"type\":\"string\","
+                    "\"description\":\"Action to perform: 'set' or 'off'\""
+                    "},"
+                    "\"r\":{"
+                    "\"type\":\"integer\","
+                    "\"description\":\"Red value 0-255. Required when action is 'set'\""
+                    "},"
+                    "\"g\":{"
+                    "\"type\":\"integer\","
+                    "\"description\":\"Green value 0-255. Required when action is 'set'\""
+                    "},"
+                    "\"b\":{"
+                    "\"type\":\"integer\","
+                    "\"description\":\"Blue value 0-255. Required when action is 'set'\""
+                    "},"
+                    "\"brightness\":{"
+                    "\"type\":\"integer\","
+                    "\"description\":\"Overall brightness 0-255. Optional, default 255\""
+                    "},"
+                    "\"start\":{"
+                    "\"type\":\"integer\","
+                    "\"description\":\"First LED index. Optional, default 0\""
+                    "},"
+                    "\"count\":{"
+                    "\"type\":\"integer\","
+                    "\"description\":\"Number of LEDs to affect. Optional, default all\""
+                    "}"
+                "},"
+                "\"required\":[\"action\"]"
+            "}",
+        .execute = tool_led_strip_control_execute,
+    };
+
+    register_tool(&led_strip_tool);
 
     build_tools_json();
 
