@@ -26,6 +26,8 @@
 #include "heartbeat/heartbeat.h"
 #include "skills/skill_loader.h"
 #include "onboard/wifi_onboard.h"
+#include "ui/ui.h"
+#include "bsp_lcd.h"
 
 static const char *TAG = "mimi";
 
@@ -136,6 +138,14 @@ void app_main(void)
     ESP_ERROR_CHECK(cron_service_init());
     ESP_ERROR_CHECK(heartbeat_init());
     ESP_ERROR_CHECK(agent_loop_init());
+
+    /* Init BSP LCD */
+    ESP_ERROR_CHECK(bsp_lcd_init());
+
+    /* Display UI */
+    if (xTaskCreatePinnedToCore(ui_task, "ui_task", 8192, NULL, 3, NULL, 1) != pdPASS) {
+        ESP_LOGE(TAG, "Create UI task failed");
+    }
 
     /* Start Serial CLI first (works without WiFi) */
     ESP_ERROR_CHECK(serial_cli_init());

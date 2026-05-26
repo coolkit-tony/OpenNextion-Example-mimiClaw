@@ -19,6 +19,26 @@
 
 MimiClaw turns a tiny ESP32-S3 board into a personal AI assistant. Plug it into USB power, connect to WiFi, and talk to it through Telegram — it handles any task you throw at it and evolves over time with local memory — all on a chip the size of a thumb.
 
+## Open Nextion
+
+This project is a fork of the MimiClaw project and has been adapted for the OpenNextion G-series 2.8-inch capacitive touchscreen ONX2432G028 and the G-series 3.5-inch capacitive touchscreen ONX3248G035. It implements the following features:
+
+1. Control OpenNextion GPIOs via Feishu bots
+2. Set up scheduled tasks and configure remote controls
+3. Searching for information on the internet
+
+Documentation: [English](./docs/open-nextion/README.md) | [中文](./docs/open-nextion/README_CN.md)
+
+Product purchase links:
+
+2.8-inch Capacitive touchscreen ONX2432G028: [https://itead.cc/product/open-nextion-2-8-genius-series-esp32-s3-lcd-touchscreen-development-board/](https://itead.cc/product/open-nextion-2-8-genius-series-esp32-s3-lcd-touchscreen-development-board/)
+3.5-inch Capacitive Touchscreen ONX3248G035: [https://itead.cc/product/open-nextion-3-5-genius-series-esp32-s3-lcd-touchscreen-development-board/](https://itead.cc/product/open-nextion-3-5-genius-series-esp32-s3-lcd-touchscreen-development-board/)
+
+Product Specifications:
+
+2.8-inch Capacitive Touchscreen ONX2432G028: [https://github.com/OpenNextion/OpenNextion-SKU-ONX2432G028](https://github.com/OpenNextion/OpenNextion-SKU-ONX2432G028)
+3.5-inch Capacitive Touchscreen ONX3248G035: [https://github.com/OpenNextion/OpenNextion-SKU-ONX3248G035](https://github.com/OpenNextion/OpenNextion-SKU-ONX3248G035)
+
 ## Meet MimiClaw
 
 - **Tiny** — No Linux, no Node.js, no bloat — just pure C
