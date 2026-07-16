@@ -1,15 +1,19 @@
 menu "Open Nextion Configuration"
 
-    config MODEL_ONX24
-        bool "Model ONX24"
-        default n
-        help
-            Open Nextion model ONX2432G028
+    choice HARDWARE_MODEL
+        prompt "Select hardware model"
+        default HARDWARE_MODEL_ONX3248G035
 
-    config MODEL_ONX32
-        bool "Model ONX32"
-        default y
-        help
-            Open Nextion model ONX3248G035
+        config HARDWARE_MODEL_ONX3248G035
+            bool "Model ONX3248G035"
+            help
+                Open Nextion model ONX3248G035
+
+        config HARDWARE_MODEL_ONX2432G028
+            bool "Model ONX2432G028"
+            help
+                Open Nextion model ONX2432G028
+
+    endchoice
 
 endmenu

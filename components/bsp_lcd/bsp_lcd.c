@@ -92,7 +92,7 @@ static esp_err_t bsp_lcd_spi_init(void)
     };
     ESP_RETURN_ON_ERROR(esp_lcd_new_panel_io_spi(LCD_SPI_HOST, &io_conf, &s_lcd_io_handle), TAG, "Init SPI panel IO failed");
 
-#if CONFIG_MODEL_ONX24
+#if CONFIG_HARDWARE_MODEL_ONX2432G028
     esp_lcd_panel_dev_config_t panel_conf = {
         .reset_gpio_num = GPIO_NUM_NC,
         .rgb_ele_order = LCD_RGB_ELEMENT_ORDER_RGB,
@@ -101,7 +101,7 @@ static esp_err_t bsp_lcd_spi_init(void)
     ESP_RETURN_ON_ERROR(esp_lcd_new_panel_st7789(s_lcd_io_handle, &panel_conf, &s_lcd_panel_handle), TAG, "Init st7789 panel failed");
 #endif
 
-#if CONFIG_MODEL_ONX32
+#if CONFIG_HARDWARE_MODEL_ONX3248G035
     esp_lcd_panel_dev_config_t panel_conf = {
         .reset_gpio_num = GPIO_NUM_NC,
         .rgb_ele_order = LCD_RGB_ELEMENT_ORDER_BGR,

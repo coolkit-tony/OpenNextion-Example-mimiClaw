@@ -10,12 +10,12 @@
 
 #define LCD_SPI_HOST            SPI2_HOST
 
-#if CONFIG_MODEL_ONX24
+#if CONFIG_HARDWARE_MODEL_ONX2432G028
 #define LCD_H_RES               240
 #define LCD_V_RES               320
 #endif
 
-#if CONFIG_MODEL_ONX32
+#if CONFIG_HARDWARE_MODEL_ONX3248G035
 #define LCD_H_RES               320
 #define LCD_V_RES               480
 #endif

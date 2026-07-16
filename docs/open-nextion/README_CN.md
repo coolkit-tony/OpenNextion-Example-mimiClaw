@@ -118,6 +118,19 @@
 
     <img src="./12_hello_CN.jpg" width="250px">
 
+## 修改默认硬件
+
+该项目默认运行在 Open Nextion ONX3248G035 型号上，如果你的硬件型号是 ONX2432G028 则需要进行配置，步骤如下：
+
+1. 使用 ESP IDF 的 SDK Configuration Editor 或 `idf.py menuconfig` 命令找到以下选项
+
+    ```
+    Open Nextion Configuration > Select hardware model
+    ```
+
+2. 选择硬件型号 ONX2432G028
+3. 重新构建固件
+
 ## 功能演示
 
 控制 GPIO 引脚：

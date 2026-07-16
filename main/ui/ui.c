@@ -4,14 +4,14 @@
 #include "freertos/projdefs.h"
 #include "tools/tool_led_strip.h"
 
-#if CONFIG_MODEL_ONX24
+#if CONFIG_HARDWARE_MODEL_ONX2432G028
 #define BTN_W       160
 #define BTN_H       50
 #define BTN_X1      (-90)
 #define BTN_X2      90
 #endif
 
-#if CONFIG_MODEL_ONX32
+#if CONFIG_HARDWARE_MODEL_ONX3248G035
 #define BTN_W       240
 #define BTN_H       80
 #define BTN_X1      (-130)

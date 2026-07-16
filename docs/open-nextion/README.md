@@ -118,6 +118,19 @@ The installation and usage steps are as follows:
 
     <img src="./12_hello.png" width="250px">
 
+## Select Hardware Model
+
+This project runs by default on the Open Nextion ONX3248G035 model. If your hardware model is ONX2432G028, configuration is required. Follow the steps below:
+
+1. Use the ESP IDF SDK Configuration Editor or the `idf.py menuconfig` command to locate the following option
+
+    ```
+    Open Nextion Configuration > Select hardware model
+    ```
+
+2. Select hardware model ONX2432G028
+3. Rebuild the firmware
+
 ## Feature Demo
 
 Controlling GPIO Pins:
